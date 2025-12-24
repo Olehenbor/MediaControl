@@ -1,0 +1,56 @@
+{
+  "name": "arena-control",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "tsc -p tsconfig.electron.json && node scripts/set-cjs.cjs && concurrently -k \"cross-env BROWSER=none npm run dev -- --port 3005 --strictPort\" \"wait-on http://localhost:3005 && cross-env NODE_ENV=development electron .\"",
+    "electron:build": "tsc -p tsconfig.electron.json && node scripts/set-cjs.cjs && vite build && electron-builder"
+  },
+  "dependencies": {
+    "@types/lodash": "^4.17.21",
+    "@types/react-grid-layout": "^1.3.6",
+    "electron-store": "^11.0.2",
+    "electron-updater": "^6.6.2",
+    "lodash": "^4.17.21",
+    "lucide-react": "^0.561.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-grid-layout": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.arenacontrol.app",
+    "productName": "Arena Control",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "publish": {
+        "provider": "github",
+        "owner": "Olehenbor",
+        "repo": "MediaControl"
+      }
+    }
+  }
+}
